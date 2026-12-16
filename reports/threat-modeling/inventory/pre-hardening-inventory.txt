@@ -1,0 +1,425 @@
+
+============================================================
+MAXSECURE SECURITY INVENTORY
+============================================================
+Generated: 2026-12-16 19:10:48 UTC
+Hostname: maxsecure2
+Inventory version: 1.0
+
+============================================================
+01 - SYSTEM INFORMATION
+============================================================
+
+$ hostnamectl
+ Static hostname: maxsecure2
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 5791813eafae3d2cb4fc071ccd4d96eb
+         Boot ID: 60a41b626e2049cd9391a17507b6e37d
+  Virtualization: kvm
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-155-generic
+    Architecture: x86-64
+ Hardware Vendor: QEMU
+  Hardware Model: Standard PC _i440FX + PIIX, 1996_
+Firmware Version: edk2-stable202408-prebuilt.qemu.org
+   Firmware Date: Tue 2024-08-13
+    Firmware Age: 2y 4month 3d
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+$ uname -r
+6.8.0-155-generic
+
+$ uptime
+ 19:10:48 up  3:18,  3 users,  load average: 0.10, 0.03, 0.01
+
+============================================================
+02 - RESOURCE INVENTORY
+============================================================
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       407Mi       1.4Gi        18Mi       301Mi       1.5Gi
+Swap:             0B          0B          0B
+
+$ nproc
+2
+
+$ df -h /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        24G  2.5G   21G  11% /
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+BIOS Vendor ID:                          QEMU
+Model name:                              12th Gen Intel(R) Core(TM) i5-1235U
+BIOS Model name:                         pc-i440fx-10.0  CPU @ 2.0GHz
+BIOS CPU family:                         1
+CPU family:                              6
+Model:                                   154
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                4
+BogoMIPS:                                4992.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni arat vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize flush_l1d arch_capabilities
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                8 MiB (2 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+============================================================
+03 - NETWORK CONFIGURATION
+============================================================
+
+$ ip -br address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             10.97.0.140/24 metric 100 fe80::5054:ff:fe24:5849/64 
+
+$ ip route
+default via 10.97.0.1 dev eth0 proto dhcp src 10.97.0.140 metric 100 
+10.97.0.0/24 dev eth0 proto kernel scope link src 10.97.0.140 metric 100 
+10.97.0.1 dev eth0 proto dhcp scope link src 10.97.0.140 metric 100 
+
+$ ip -6 route
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+
+============================================================
+04 - LISTENING NETWORK PORTS
+============================================================
+
+$ ss -tulnp
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                                                                
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=509,fd=16))                                             
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=509,fd=14))                                             
+udp   UNCONN 0      0      10.97.0.140%eth0:68        0.0.0.0:*    users:(("systemd-network",pid=635,fd=21))                                             
+tcp   LISTEN 0      4096            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=852,fd=3),("systemd",pid=1,fd=91))                                 
+tcp   LISTEN 0      511             0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=737,fd=7),("nginx",pid=735,fd=7),("nginx",pid=729,fd=7))          
+tcp   LISTEN 0      2048          127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=1617,fd=3),("gunicorn",pid=989,fd=3),("gunicorn",pid=984,fd=3))
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=509,fd=15))                                             
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=509,fd=17))                                             
+tcp   LISTEN 0      200           127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=793,fd=7))                                                     
+tcp   LISTEN 0      4096               [::]:22           [::]:*    users:(("sshd",pid=852,fd=4),("systemd",pid=1,fd=92))                                 
+tcp   LISTEN 0      511                [::]:80           [::]:*    users:(("nginx",pid=737,fd=8),("nginx",pid=735,fd=8),("nginx",pid=729,fd=8))          
+tcp   LISTEN 0      200               [::1]:5432         [::]:*    users:(("postgres",pid=793,fd=6))                                                     
+
+============================================================
+05 - RUNNING SERVICES
+============================================================
+
+$ systemctl list-units --type=service --state=running --no-pager
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  cron.service                loaded active running Regular background program processing daemon
+  dbus.service                loaded active running D-Bus System Message Bus
+  getty@tty1.service          loaded active running Getty on tty1
+  maxsecure.service           loaded active running MaxSecure Portal Application
+  ModemManager.service        loaded active running Modem Manager
+  multipathd.service          loaded active running Device-Mapper Multipath Device Controller
+  nginx.service               loaded active running A high performance web server and a reverse proxy server
+  polkit.service              loaded active running Authorization Manager
+  postgresql@16-main.service  loaded active running PostgreSQL Cluster 16-main
+  rsyslog.service             loaded active running System Logging Service
+  serial-getty@ttyS0.service  loaded active running Serial Getty on ttyS0
+  ssh.service                 loaded active running OpenBSD Secure Shell server
+  systemd-hostnamed.service   loaded active running Hostname Service
+  systemd-journald.service    loaded active running Journal Service
+  systemd-logind.service      loaded active running User Login Management
+  systemd-networkd.service    loaded active running Network Configuration
+  systemd-resolved.service    loaded active running Network Name Resolution
+  systemd-timedated.service   loaded active running Time & Date Service
+  systemd-timesyncd.service   loaded active running Network Time Synchronization
+  systemd-udevd.service       loaded active running Rule-based Manager for Device Events and Files
+  udisks2.service             loaded active running Disk Manager
+  unattended-upgrades.service loaded active running Unattended Upgrades Shutdown
+  user@1000.service           loaded active running User Manager for UID 1000
+
+Legend: LOAD   -> Reflects whether the unit definition was properly loaded.
+        ACTIVE -> The high-level unit activation state, i.e. generalization of SUB.
+        SUB    -> The low-level unit activation state, values depend on unit type.
+
+23 loaded units listed.
+
+============================================================
+06 - ENABLED SERVICES
+============================================================
+
+$ systemctl list-unit-files --type=service --state=enabled --no-pager
+UNIT FILE                              STATE   PRESET
+apparmor.service                       enabled enabled
+apport.service                         enabled enabled
+blk-availability.service               enabled enabled
+cloud-config.service                   enabled enabled
+cloud-final.service                    enabled enabled
+cloud-init-local.service               enabled enabled
+cloud-init.service                     enabled enabled
+console-setup.service                  enabled enabled
+cron.service                           enabled enabled
+dmesg.service                          enabled enabled
+e2scrub_reap.service                   enabled enabled
+finalrd.service                        enabled enabled
+getty@.service                         enabled enabled
+grub-common.service                    enabled enabled
+grub-initrd-fallback.service           enabled enabled
+keyboard-setup.service                 enabled enabled
+lvm2-monitor.service                   enabled enabled
+maxsecure.service                      enabled enabled
+ModemManager.service                   enabled enabled
+multipathd.service                     enabled enabled
+networkd-dispatcher.service            enabled enabled
+nginx.service                          enabled enabled
+open-iscsi.service                     enabled enabled
+open-vm-tools.service                  enabled enabled
+pollinate.service                      enabled enabled
+postgresql.service                     enabled enabled
+rsyslog.service                        enabled enabled
+secureboot-db.service                  enabled enabled
+setvtrgb.service                       enabled enabled
+snapd.apparmor.service                 enabled enabled
+snapd.autoimport.service               enabled enabled
+snapd.core-fixup.service               enabled enabled
+snapd.recovery-chooser-trigger.service enabled enabled
+snapd.seeded.service                   enabled enabled
+snapd.service                          enabled enabled
+snapd.system-shutdown.service          enabled enabled
+ssl-cert.service                       enabled enabled
+sysstat.service                        enabled enabled
+systemd-networkd-wait-online.service   enabled enabled
+systemd-networkd.service               enabled enabled
+systemd-pstore.service                 enabled enabled
+systemd-resolved.service               enabled enabled
+systemd-timesyncd.service              enabled enabled
+ua-reboot-cmds.service                 enabled enabled
+ubuntu-advantage.service               enabled enabled
+udisks2.service                        enabled enabled
+ufw.service                            enabled enabled
+unattended-upgrades.service            enabled enabled
+vgauth.service                         enabled enabled
+
+49 unit files listed.
+
+============================================================
+07 - USER ACCOUNTS
+============================================================
+User: root UID: 0 Shell: /bin/bash
+User: ubuntu UID: 1000 Shell: /bin/bash
+User: postgres UID: 109 Shell: /bin/bash
+
+============================================================
+08 - PRIVILEGED ACCOUNTS
+============================================================
+
+$ getent group sudo
+sudo:x:27:ubuntu
+
+$ getent group root
+root:x:0:
+
+============================================================
+09 - SSH SECURITY
+============================================================
+port 22
+maxauthtries 6
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication no
+x11forwarding yes
+permitemptypasswords no
+allowtcpforwarding yes
+loglevel INFO
+
+============================================================
+10 - FIREWALL STATUS
+============================================================
+
+$ ufw status verbose
+Status: inactive
+
+$ nft list ruleset
+
+$ iptables -S
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+
+$ ip6tables -S
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+
+============================================================
+11 - SENSITIVE FILE PERMISSIONS
+============================================================
+-rw-r--r-- 644 root:root /etc/passwd
+-rw-r----- 640 root:shadow /etc/shadow
+-r--r----- 440 root:root /etc/sudoers
+-rw-r--r-- 644 root:root /etc/ssh/sshd_config
+drwxr-xr-x 755 root:maxsecure /opt/maxsecure
+drwxr-x--- 750 root:maxsecure /opt/maxsecure/app
+-rw-r----- 640 root:maxsecure /opt/maxsecure/app/.env
+-rw-r----- 640 root:maxsecure /opt/maxsecure/app/app.py
+drwxr-xr-x 755 root:maxsecure /opt/maxsecure/venv
+-rw-r--r-- 644 root:root /etc/systemd/system/maxsecure.service
+-rw-r--r-- 644 root:root /etc/nginx/sites-available/maxsecure
+
+============================================================
+12 - KERNEL SECURITY PARAMETERS
+============================================================
+
+$ sysctl kernel.randomize_va_space
+kernel.randomize_va_space = 2
+
+$ sysctl kernel.kptr_restrict
+kernel.kptr_restrict = 1
+
+$ sysctl kernel.dmesg_restrict
+kernel.dmesg_restrict = 1
+
+$ sysctl kernel.yama.ptrace_scope
+kernel.yama.ptrace_scope = 1
+
+$ sysctl fs.protected_hardlinks
+fs.protected_hardlinks = 1
+
+$ sysctl fs.protected_symlinks
+fs.protected_symlinks = 1
+
+$ sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+
+$ sysctl net.ipv4.tcp_syncookies
+net.ipv4.tcp_syncookies = 1
+
+$ sysctl net.ipv4.conf.all.accept_redirects
+net.ipv4.conf.all.accept_redirects = 1
+
+$ sysctl net.ipv4.conf.all.send_redirects
+net.ipv4.conf.all.send_redirects = 1
+
+$ sysctl net.ipv4.conf.all.rp_filter
+net.ipv4.conf.all.rp_filter = 2
+
+$ sysctl net.ipv6.conf.all.accept_redirects
+net.ipv6.conf.all.accept_redirects = 1
+
+============================================================
+13 - SECURITY TOOLS INVENTORY
+============================================================
+[INSTALLED] ufw
+[INSTALLED] nft
+[NOT FOUND] fail2ban-client
+[NOT FOUND] auditctl
+[NOT FOUND] aide
+[INSTALLED] aa-status
+[NOT FOUND] snort
+[NOT FOUND] lynis
+[NOT FOUND] docker
+[INSTALLED] openssl
+
+============================================================
+14 - SECURITY SERVICE STATUS
+============================================================
+apparmor                  active
+auditd                    inactive
+fail2ban                  inactive
+snort                     inactive
+docker                    inactive
+unattended-upgrades       active
+
+============================================================
+15 - APPLICATION SERVICES
+============================================================
+nginx                     active
+postgresql                active
+maxsecure                 active
+ssh                       active
+
+$ pg_lsclusters
+Ver Cluster Port Status Owner    Data directory              Log file
+16  main    5432 online postgres /var/lib/postgresql/16/main /var/log/postgresql/postgresql-16-main.log
+
+============================================================
+16 - APPLICATION HEALTH CHECK
+============================================================
+
+$ curl --fail --silent --show-error --max-time 10 http://127.0.0.1/api/health
+{"database":"connected","status":"healthy"}
+
+============================================================
+17 - PROCESS RESOURCE USAGE
+============================================================
+    PID USER     COMMAND         %CPU %MEM   RSS
+    989 maxsecu+ gunicorn         0.0  2.4 50164
+   1617 maxsecu+ gunicorn         0.0  2.4 49680
+    793 postgres postgres         0.0  1.5 31008
+    357 root     multipathd       0.0  1.3 27460
+    984 maxsecu+ gunicorn         0.0  1.2 24676
+    775 root     unattended-upgr  0.0  1.1 23076
+    302 root     systemd-journal  0.0  0.8 17548
+    709 root     udisksd          0.0  0.6 13896
+      1 root     systemd          0.0  0.6 13448
+    794 root     ModemManager     0.0  0.6 12976
+    509 systemd+ systemd-resolve  0.0  0.6 12936
+    860 ubuntu   systemd          0.0  0.5 11244
+   2527 root     sshd             5.0  0.5 10492
+    855 root     sshd             0.0  0.5 10484
+
+============================================================
+18 - TIME SYNCHRONIZATION
+============================================================
+
+$ timedatectl status
+               Local time: Wed 2026-12-16 19:10:49 GMT
+           Universal time: Wed 2026-12-16 19:10:49 UTC
+                 RTC time: Wed 2026-12-16 19:10:49
+                Time zone: Africa/Nouakchott (GMT, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+============================================================
+INVENTORY COMPLETED
+============================================================
+No system configuration changes were applied.
+Review findings before implementing security controls.
