@@ -1,0 +1,33 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+vault-password*
+
+# Private security evidence
+reports/raw/
+evidence/private/
+*.pcap
+*.pcapng
+*.log
+
+# Infrastructure state
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Python
+__pycache__/
+.venv/
+
+# Editors
+.vscode/
+.idea/
+*.swp
