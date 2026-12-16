@@ -119,7 +119,7 @@ MaxSecure Portal is a functional enterprise-style IT support application deploye
 - [x] Phase 00 — Project Initialization
 - [x] Phase 01 — Infrastructure Provisioning
 - [x] Phase 02 — Application Deployment
-- [ ] Phase 03 — Threat Modeling
+- [x ] Phase 03 — Threat Modeling
 - [ ] Phase 04 — Baseline Security Audit
 - [ ] Phase 05 — Linux OS Hardening
 - [ ] Phase 06 — SSH Hardening
@@ -148,5 +148,17 @@ MaxSecure Portal is a functional enterprise-style IT support application deploye
 | 00 | [Project Initialization](docs/00-initialization.md) |
 | 01 | [Infrastructure Provisioning](docs/01-infrastructure.md) |
 | 02 | [Application Deployment](docs/02-application-deployment.md) |
-
+| 03 | [Threat Modeling](docs/03-threat-modeling.md) |
 > MaxSecure is an authorized cybersecurity laboratory designed for educational experimentation, defensive security engineering and DevSecOps practice.
+
+### Threat Modeling Results
+
+| Metric | Result |
+|---|---:|
+| Critical assets identified and classified | 16 |
+| Trust boundaries | 12 |
+| STRIDE threat scenarios | 37 |
+| Planned security controls | 28 |
+| TCP ports assessed | 65,535 |
+| Automated assessment tools | 2 |
+
