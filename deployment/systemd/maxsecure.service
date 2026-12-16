@@ -1,0 +1,33 @@
+[Unit]
+Description=MaxSecure Portal Application
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+
+User=maxsecure
+Group=maxsecure
+
+WorkingDirectory=/opt/maxsecure/app
+
+Environment=HOME=/opt/maxsecure
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/opt/maxsecure/venv/bin/gunicorn \
+    --workers 2 \
+    --bind 127.0.0.1:8000 \
+    --no-control-socket \
+    --access-logfile - \
+    --error-logfile - \
+    app:app
+
+Restart=on-failure
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

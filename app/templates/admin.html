@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Administration | MaxSecure{% endblock %}
+
+{% block content %}
+
+<span class="badge">RESTRICTED ACCESS</span>
+
+<h1>Security Administration</h1>
+
+<p>Monitor users, support requests and application security events.</p>
+
+<div class="grid">
+
+    <div class="card">
+        <p>Recent Users</p>
+        <h2>{{ users | length }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Recent Tickets</p>
+        <h2>{{ tickets | length }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Recent Security Events</p>
+        <h2>{{ events | length }}</h2>
+    </div>
+
+</div>
+
+<div class="card table-wrap">
+
+    <h2>User Management</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Active</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>{{ user.is_active }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="card table-wrap">
+
+    <h2>Support Ticket Management</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+
+        {% for ticket in tickets %}
+
+        <tr>
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.username }}</td>
+
+            <td>
+                <a href="{{ url_for('view_ticket', ticket_id=ticket.id) }}">
+                    {{ ticket.title }}
+                </a>
+            </td>
+
+            <td>{{ ticket.status }}</td>
+
+            <td>
+
+                <form method="POST"
+                      action="{{ url_for('update_ticket', ticket_id=ticket.id) }}">
+
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <select name="status" class="input">
+
+                        {% for value, label in status_form.status.choices %}
+
+                            <option value="{{ value }}"
+                                {% if ticket.status == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <button class="btn" type="submit">Update</button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="card table-wrap">
+
+    <h2>Security Event Monitoring</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Event</th>
+            <th>User ID</th>
+            <th>Source IP</th>
+            <th>Timestamp</th>
+        </tr>
+
+        {% for event in events %}
+
+        <tr>
+            <td>{{ event.id }}</td>
+            <td>{{ event.event_type }}</td>
+            <td>{{ event.user_id }}</td>
+            <td>{{ event.source_ip }}</td>
+            <td>{{ event.created_at }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No security events recorded.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

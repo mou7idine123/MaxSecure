@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}MaxSecure Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="badge">SECURITY LABORATORY</span>
+
+    <h1>Secure infrastructure.<br>Trusted operations.</h1>
+
+    <p>
+        An internal IT support platform built to demonstrate
+        secure application deployment, infrastructure hardening,
+        intrusion detection and DevSecOps engineering.
+    </p>
+
+    <div class="actions">
+        <a class="btn" href="{{ url_for('register') }}">
+            Get Started
+        </a>
+
+        <a class="btn btn-outline" href="{{ url_for('login') }}">
+            Sign In
+        </a>
+    </div>
+
+</section>
+
+<div class="grid">
+
+    <div class="card">
+        <h3>Access Control</h3>
+        <p>Authenticated access and role-based authorization.</p>
+    </div>
+
+    <div class="card">
+        <h3>IT Support</h3>
+        <p>Create and manage internal support requests.</p>
+    </div>
+
+    <div class="card">
+        <h3>Security Monitoring</h3>
+        <p>Application security events and activity logging.</p>
+    </div>
+
+</div>
+
+{% endblock %}

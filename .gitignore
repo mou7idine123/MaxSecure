@@ -31,3 +31,27 @@ __pycache__/
 .vscode/
 .idea/
 *.swp
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Local development
+.vscode/
+.idea/
+
+# Database backups
+*.dump
+*.backup

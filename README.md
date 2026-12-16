@@ -78,3 +78,75 @@ MaxSecure does not claim to provide absolute security. Its objective is measurab
 ## License
 
 This project is licensed under the MIT License.
+
+## MaxSecure Portal
+
+MaxSecure Portal is a functional enterprise-style IT support application deployed as the target environment for the MaxSecure cybersecurity and DevSecOps laboratory.
+
+### Application Stack
+
+| Layer | Technology |
+|---|---|
+| Operating System | Ubuntu Server 24.04 LTS |
+| Reverse Proxy | Nginx |
+| WSGI Server | Gunicorn |
+| Backend | Python Flask |
+| Database | PostgreSQL |
+| Authentication | Flask-Login |
+| Service Management | Systemd |
+
+### Application Preview
+
+![MaxSecure Portal](evidence/screenshots/02-application-deployment/11-user-dashboard.png)
+
+### Security Features
+
+- Role-based access control
+- Scrypt password hashing
+- Parameterized SQL queries
+- CSRF protection
+- Ticket ownership verification
+- Dedicated non-root service account
+- Protected environment secrets
+- Application security event monitoring
+
+### Security Event Monitoring
+
+![Security Events](evidence/screenshots/02-application-deployment/13-security-events.png)
+
+### Project Progress
+
+- [x] Phase 00 — Project Initialization
+- [x] Phase 01 — Infrastructure Provisioning
+- [x] Phase 02 — Application Deployment
+- [ ] Phase 03 — Threat Modeling
+- [ ] Phase 04 — Baseline Security Audit
+- [ ] Phase 05 — Linux OS Hardening
+- [ ] Phase 06 — SSH Hardening
+- [ ] Phase 07 — Firewall and Network Hardening
+- [ ] Phase 08 — Kernel Hardening
+- [ ] Phase 09 — PostgreSQL Hardening
+- [ ] Phase 10 — Nginx Hardening and TLS
+- [ ] Phase 11 — Web Application Security
+- [ ] Phase 12 — Auditd and AIDE
+- [ ] Phase 13 — Docker Security
+- [ ] Phase 14 — Snort IDS
+- [ ] Phase 15 — Snort IPS
+- [ ] Phase 16 — Custom Intrusion Detection Rules
+- [ ] Phase 17 — Security Monitoring and Incident Response
+- [ ] Phase 18 — Backup and Disaster Recovery
+- [ ] Phase 19 — Security Testing and Defense Validation
+- [ ] Phase 20 — Ansible Automation
+- [ ] Phase 21 — DevSecOps CI/CD Pipeline
+- [ ] Phase 22 — Security Benchmarking
+- [ ] Phase 23 — Final Documentation
+
+### Technical Documentation
+
+| Phase | Documentation |
+|---|---|
+| 00 | [Project Initialization](docs/00-initialization.md) |
+| 01 | [Infrastructure Provisioning](docs/01-infrastructure.md) |
+| 02 | [Application Deployment](docs/02-application-deployment.md) |
+
+> MaxSecure is an authorized cybersecurity laboratory designed for educational experimentation, defensive security engineering and DevSecOps practice.
