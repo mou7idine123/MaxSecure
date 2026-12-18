@@ -1,0 +1,4 @@
+reports/baseline/systemd/maxsecure-security.txt:→ Overall exposure level for maxsecure.service: 9.2 UNSAFE 😨
+reports/baseline/systemd/nginx-security.txt:→ Overall exposure level for nginx.service: 9.6 UNSAFE 😨
+reports/baseline/systemd/postgresql-security.txt:→ Overall exposure level for postgresql@16-main.service: 9.6 UNSAFE 😨
+reports/baseline/systemd/ssh-security.txt:→ Overall exposure level for ssh.service: 9.6 UNSAFE 😨
