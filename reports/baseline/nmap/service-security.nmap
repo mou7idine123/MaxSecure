@@ -1,0 +1,67 @@
+# Nmap 7.98 scan initiated Fri Dec 18 11:09:13 2026 as: nmap -sV -p 22,80 --script ssh2-enum-algos,ssh-hostkey,http-headers,http-methods -oA reports/baseline/nmap/service-security 10.97.0.140
+Nmap scan report for 10.97.0.140
+Host is up (0.00036s latency).
+
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 17:89:ed:45:34:59:db:5d:2a:a1:80:c6:d3:c9:e0:b3 (ECDSA)
+|_  256 a9:7b:01:02:25:26:35:e1:d6:b9:34:85:ef:49:6f:26 (ED25519)
+| ssh2-enum-algos: 
+|   kex_algorithms: (12)
+|       sntrup761x25519-sha512@openssh.com
+|       curve25519-sha256
+|       curve25519-sha256@libssh.org
+|       ecdh-sha2-nistp256
+|       ecdh-sha2-nistp384
+|       ecdh-sha2-nistp521
+|       diffie-hellman-group-exchange-sha256
+|       diffie-hellman-group16-sha512
+|       diffie-hellman-group18-sha512
+|       diffie-hellman-group14-sha256
+|       ext-info-s
+|       kex-strict-s-v00@openssh.com
+|   server_host_key_algorithms: (4)
+|       rsa-sha2-512
+|       rsa-sha2-256
+|       ecdsa-sha2-nistp256
+|       ssh-ed25519
+|   encryption_algorithms: (6)
+|       chacha20-poly1305@openssh.com
+|       aes128-ctr
+|       aes192-ctr
+|       aes256-ctr
+|       aes128-gcm@openssh.com
+|       aes256-gcm@openssh.com
+|   mac_algorithms: (10)
+|       umac-64-etm@openssh.com
+|       umac-128-etm@openssh.com
+|       hmac-sha2-256-etm@openssh.com
+|       hmac-sha2-512-etm@openssh.com
+|       hmac-sha1-etm@openssh.com
+|       umac-64@openssh.com
+|       umac-128@openssh.com
+|       hmac-sha2-256
+|       hmac-sha2-512
+|       hmac-sha1
+|   compression_algorithms: (2)
+|       none
+|_      zlib@openssh.com
+80/tcp open  http    nginx 1.24.0 (Ubuntu)
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+| http-headers: 
+|   Server: nginx/1.24.0 (Ubuntu)
+|   Date: Fri, 18 Dec 2026 11:09:19 GMT
+|   Content-Type: text/html; charset=utf-8
+|   Content-Length: 1673
+|   Connection: close
+|   Vary: Cookie
+|   
+|_  (Request type: HEAD)
+| http-methods: 
+|_  Supported Methods: OPTIONS GET HEAD
+MAC Address: 52:54:00:24:58:49 (QEMU virtual NIC)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec 18 11:09:20 2026 -- 1 IP address (1 host up) scanned in 7.01 seconds

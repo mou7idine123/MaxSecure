@@ -1,0 +1,13 @@
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                                                               
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=507,fd=16))                                            
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=507,fd=14))                                            
+udp   UNCONN 0      0      10.97.0.140%eth0:68        0.0.0.0:*    users:(("systemd-network",pid=634,fd=21))                                            
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=507,fd=15))                                            
+tcp   LISTEN 0      200           127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=789,fd=7))                                                    
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=507,fd=17))                                            
+tcp   LISTEN 0      511             0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=722,fd=7),("nginx",pid=721,fd=7),("nginx",pid=719,fd=7))         
+tcp   LISTEN 0      4096            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=835,fd=3),("systemd",pid=1,fd=100))                               
+tcp   LISTEN 0      2048          127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=987,fd=3),("gunicorn",pid=986,fd=3),("gunicorn",pid=982,fd=3))
+tcp   LISTEN 0      511                [::]:80           [::]:*    users:(("nginx",pid=722,fd=8),("nginx",pid=721,fd=8),("nginx",pid=719,fd=8))         
+tcp   LISTEN 0      4096               [::]:22           [::]:*    users:(("sshd",pid=835,fd=4),("systemd",pid=1,fd=114))                               
+tcp   LISTEN 0      200               [::1]:5432         [::]:*    users:(("postgres",pid=789,fd=6))                                                    
