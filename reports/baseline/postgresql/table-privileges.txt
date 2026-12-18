@@ -1,0 +1,7 @@
+    tablename    | can_select | can_insert | can_update | can_delete | can_truncate 
+-----------------+------------+------------+------------+------------+--------------
+ users           | t          | t          | t          | t          | t
+ security_events | t          | t          | t          | t          | t
+ tickets         | t          | t          | t          | t          | t
+(3 rows)
+

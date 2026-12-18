@@ -1,0 +1,7 @@
+ schemaname |    tablename    |  tableowner   
+------------+-----------------+---------------
+ public     | users           | maxsecure_app
+ public     | security_events | maxsecure_app
+ public     | tickets         | maxsecure_app
+(3 rows)
+
