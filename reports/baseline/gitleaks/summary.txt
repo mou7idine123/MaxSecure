@@ -1,0 +1,8 @@
+MaxSecure - Secret Scanning Baseline
+
+Tool: Gitleaks
+Git history scan: PASS
+Current filesystem scan: PASS
+Potential secrets detected: 0
+
+Assessment result: No leaks found.
