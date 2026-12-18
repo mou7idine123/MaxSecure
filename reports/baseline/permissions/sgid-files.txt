@@ -1,0 +1,7 @@
+     7591     16 -rwxr-sr-x   1 root     utmp        14488 Apr  8  2024 /usr/lib/x86_64-linux-gnu/utempter/utempter
+    22816     32 -rwxr-sr-x   1 root     shadow      31040 Aug 26 19:28 /usr/sbin/unix_chkpwd
+    22811     28 -rwxr-sr-x   1 root     shadow      26944 Aug 26 19:28 /usr/sbin/pam_extrausers_chkpwd
+     1820     28 -rwxr-sr-x   1 root     shadow      27152 May 30  2024 /usr/bin/expiry
+     2161    304 -rwxr-sr-x   1 root     _ssh       309688 Oct  8 17:19 /usr/bin/ssh-agent
+     2072     40 -rwxr-sr-x   1 root     crontab     39664 Mar 31  2024 /usr/bin/crontab
+     1817     72 -rwxr-sr-x   1 root     shadow      72184 May 30  2024 /usr/bin/chage

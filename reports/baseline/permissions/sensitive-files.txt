@@ -1,0 +1,9 @@
+-rw-r--r-- | 644 | root:root | /etc/passwd
+-rw-r----- | 640 | root:shadow | /etc/shadow
+-r--r----- | 440 | root:root | /etc/sudoers
+-rw-r--r-- | 644 | root:root | /etc/ssh/sshd_config
+drwxr-xr-x | 755 | root:maxsecure | /opt/maxsecure
+drwxr-x--- | 750 | root:maxsecure | /opt/maxsecure/app
+-rw-r----- | 640 | root:maxsecure | /opt/maxsecure/app/.env
+drwxr-xr-x | 755 | root:maxsecure | /opt/maxsecure/venv
+-rw-r--r-- | 644 | root:root | /etc/systemd/system/maxsecure.service
