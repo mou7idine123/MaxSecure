@@ -1,0 +1,82 @@
+---------------------------------------------------------------------------
+Nikto Versions
+---------------------------------------------------------------------------
+File                               Version      Last Mod
+-----------------------------      --------     ----------
+Nikto main                         2.1.5
+LibWhisker                         2.5
+CHANGES.txt                                     
+db_404_strings                     2.003        
+db_content_search                  2.000        
+db_dictionary                      1.0         2012-07-04
+db_embedded                        2.004        
+db_favicon                         2.010        
+db_headers                         2.008        
+db_httpoptions                     2.002        
+db_multiple_index                  2.005        
+db_outdated                        2.017        
+db_parked_strings                  2.000        
+db_realms                          2.002        
+db_server_msgs                     2.006        
+db_subdomains                      2.006        
+db_tests                           2.019        
+db_variables                       2.004        
+nikto_apache_expect_xss.plugin     2.04         
+nikto_apacheusers.plugin           2.06         
+nikto_auth.plugin                  2.04         
+nikto_cgi.plugin                   2.06         2008-05-06
+nikto_clientaccesspolicy.plugin    1.00         
+nikto_content_search.plugin        2.05         
+nikto_cookies.plugin               2.03         
+nikto_core.plugin                  2.1.5        
+nikto_dictionary_attack.plugin     2.04         
+nikto_embedded.plugin              2.07         
+nikto_favicon.plugin               2.09         
+nikto_fileops.plugin               1.00         
+nikto_headers.plugin               2.10         
+nikto_httpoptions.plugin           2.10         
+nikto_msgs.plugin                  2.07         
+nikto_multiple_index.plugin        2.03         
+nikto_outdated.plugin              2.09         
+nikto_parked.plugin                2.00         
+nikto_paths.plugin                 2.00         
+nikto_put_del_test.plugin          2.04         
+nikto_report_csv.plugin            2.06         2008-11-11
+nikto_report_html.plugin           2.05         2009-07-20
+nikto_report_msf.plugin            1.00         
+nikto_report_nbe.plugin            2.01         
+nikto_report_text.plugin           2.05         2008-11-11
+nikto_report_xml.plugin            2.05         2009-07-20
+nikto_robots.plugin                2.06         
+nikto_siebel.plugin                1.00         2011-01-03
+nikto_ssl.plugin                   2.01         
+nikto_subdomain.plugin             2.01         
+nikto_tests.plugin                 2.04         2008-09-21
+---------------------------------------------------------------------------
+Module RPC::XML missing. Logging to Metasploit is disabled.
+Module RPC::XML::Client missing. Logging to Metasploit is disabled.
+
+       -config+            Use this config file
+       -Display+           Turn on/off display outputs
+       -dbcheck            check database and other key files for syntax errors
+       -Format+            save file (-o) format
+       -Help               Extended help information
+       -host+              target host
+       -id+                Host authentication to use, format is id:pass or id:pass:realm
+       -list-plugins       List all available plugins
+       -output+            Write output to this file
+       -nossl              Disables using SSL
+       -no404              Disables 404 checks
+       -Plugins+           List of plugins to run (default: ALL)
+       -port+              Port to use (default 80)
+       -root+              Prepend root value to all requests, format is /directory 
+       -ssl                Force ssl mode on port
+       -Tuning+            Scan tuning
+       -timeout+           Timeout for requests (default 10 seconds)
+       -update             Update databases and plugins from CIRT.net
+       -Version            Print plugin and database versions
+       -vhost+             Virtual host (for Host header)
+   		+ requires a value
+
+	Note: This is the short help output. Use -H for full help text.
+
