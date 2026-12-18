@@ -1,0 +1,21 @@
+File: /opt/maxsecure/app
+  Read: YES
+  Write: NO
+File: /opt/maxsecure/app/app.py
+  Read: YES
+  Write: NO
+File: /opt/maxsecure/app/.env
+  Read: YES
+  Write: NO
+File: /opt/maxsecure/venv
+  Read: YES
+  Write: NO
+File: /etc/passwd
+  Read: YES
+  Write: NO
+File: /etc/shadow
+  Read: NO
+  Write: NO
+File: /etc/systemd/system/maxsecure.service
+  Read: YES
+  Write: NO
