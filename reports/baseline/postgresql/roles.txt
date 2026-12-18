@@ -1,0 +1,6 @@
+    rolname    | rolsuper | rolcreaterole | rolcreatedb | rolcanlogin | rolreplication | rolbypassrls 
+---------------+----------+---------------+-------------+-------------+----------------+--------------
+ postgres      | t        | t             | t           | t           | t              | t
+ maxsecure_app | f        | f             | f           | t           | f              | f
+(2 rows)
+

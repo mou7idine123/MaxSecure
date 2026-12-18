@@ -1,0 +1,16 @@
+                name                 |    setting    
+-------------------------------------+---------------
+ authentication_timeout              | 60
+ idle_in_transaction_session_timeout | 0
+ listen_addresses                    | localhost
+ log_connections                     | off
+ log_disconnections                  | off
+ log_statement                       | none
+ logging_collector                   | off
+ max_connections                     | 100
+ password_encryption                 | scram-sha-256
+ port                                | 5432
+ ssl                                 | on
+ statement_timeout                   | 0
+(12 rows)
+

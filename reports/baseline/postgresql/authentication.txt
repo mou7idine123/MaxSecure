@@ -1,0 +1,11 @@
+ line_number | type  |   database    | user_name  |  address  |  auth_method  | error 
+-------------+-------+---------------+------------+-----------+---------------+-------
+         118 | local | {all}         | {postgres} |           | peer          | 
+         123 | local | {all}         | {all}      |           | peer          | 
+         125 | host  | {all}         | {all}      | 127.0.0.1 | scram-sha-256 | 
+         127 | host  | {all}         | {all}      | ::1       | scram-sha-256 | 
+         130 | local | {replication} | {all}      |           | peer          | 
+         131 | host  | {replication} | {all}      | 127.0.0.1 | scram-sha-256 | 
+         132 | host  | {replication} | {all}      | ::1       | scram-sha-256 | 
+(7 rows)
+
