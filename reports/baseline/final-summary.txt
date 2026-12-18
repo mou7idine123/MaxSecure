@@ -1,0 +1,89 @@
+
+============================================================
+MAXSECURE - BASELINE SECURITY ASSESSMENT
+============================================================
+
+============================================================
+01 - LYNIS
+============================================================
+lynis_version=3.0.9
+hardening_index=60
+Warnings: 2
+Suggestions: 50
+
+============================================================
+02 - SYSTEMD EXPOSURE
+============================================================
+reports/baseline/systemd/maxsecure-security.txt:→ Overall exposure level for maxsecure.service: 9.2 UNSAFE 😨
+reports/baseline/systemd/nginx-security.txt:→ Overall exposure level for nginx.service: 9.6 UNSAFE 😨
+reports/baseline/systemd/postgresql-security.txt:→ Overall exposure level for postgresql@16-main.service: 9.6 UNSAFE 😨
+reports/baseline/systemd/ssh-security.txt:→ Overall exposure level for ssh.service: 9.6 UNSAFE 😨
+
+============================================================
+03 - BANDIT SAST
+============================================================
+Lines scanned: 480
+Findings: 0
+Low: 0
+Medium: 0
+High: 0
+
+============================================================
+04 - PIP-AUDIT SCA
+============================================================
+Dependencies listed: 15
+Known vulnerability entries: 0
+Skipped dependencies: 0
+
+============================================================
+05 - GITLEAKS
+============================================================
+MaxSecure - Secret Scanning Baseline
+
+Tool: Gitleaks
+Git history scan: PASS
+Current filesystem scan: PASS
+Potential secrets detected: 0
+
+Assessment result: No leaks found.
+
+============================================================
+06 - HTTP SECURITY HEADERS
+============================================================
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Fri, 18 Dec 2026 13:01:20 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1673
+Connection: keep-alive
+Vary: Cookie
+
+============================================================
+07 - DATABASE PRIVILEGES
+============================================================
+tablename    | can_select | can_insert | can_update | can_delete | can_truncate 
+-----------------+------------+------------+------------+------------+--------------
+ users           | t          | t          | t          | t          | t
+ security_events | t          | t          | t          | t          | t
+ tickets         | t          | t          | t          | t          | t
+(3 rows)
+
+============================================================
+08 - REPORT AVAILABILITY
+============================================================
+bandit               4 report files
+gitleaks             2 report files
+kernel               6 report files
+lynis                1 report files
+nikto                4 report files
+nmap                 10 report files
+permissions          6 report files
+pip-audit            3 report files
+postgresql           5 report files
+systemd              6 report files
+
+============================================================
+ASSESSMENT COMPLETED
+============================================================
+Baseline results collected.
+Security remediation and validation pending.
