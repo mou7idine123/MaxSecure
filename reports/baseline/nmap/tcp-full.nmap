@@ -1,0 +1,10 @@
+# Nmap 7.98 scan initiated Fri Dec 18 11:07:13 2026 as: nmap -sS -p- -T4 --reason -oA reports/baseline/nmap/tcp-full 10.97.0.140
+Nmap scan report for 10.97.0.140
+Host is up, received arp-response (0.000078s latency).
+Not shown: 65533 closed tcp ports (reset)
+PORT   STATE SERVICE REASON
+22/tcp open  ssh     syn-ack ttl 64
+80/tcp open  http    syn-ack ttl 64
+MAC Address: 52:54:00:24:58:49 (QEMU virtual NIC)
+
+# Nmap done at Fri Dec 18 11:07:15 2026 -- 1 IP address (1 host up) scanned in 1.36 seconds

@@ -1,0 +1,8 @@
+# Nmap 7.98 scan initiated Fri Dec 18 11:07:41 2026 as: nmap -sU --top-ports 100 -T4 --reason -oA reports/baseline/nmap/udp-top100 10.97.0.140
+Nmap scan report for 10.97.0.140
+Host is up, received arp-response (0.00069s latency).
+All 100 scanned ports on 10.97.0.140 are in ignored states.
+Not shown: 52 closed udp ports (port-unreach), 48 open|filtered udp ports (no-response)
+MAC Address: 52:54:00:24:58:49 (QEMU virtual NIC)
+
+# Nmap done at Fri Dec 18 11:08:28 2026 -- 1 IP address (1 host up) scanned in 47.79 seconds

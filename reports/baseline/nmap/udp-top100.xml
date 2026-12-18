@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.98 scan initiated Fri Dec 18 11:07:41 2026 as: nmap -sU -&#45;top-ports 100 -T4 -&#45;reason -oA reports/baseline/nmap/udp-top100 10.97.0.140 -->
+<nmaprun scanner="nmap" args="nmap -sU -&#45;top-ports 100 -T4 -&#45;reason -oA reports/baseline/nmap/udp-top100 10.97.0.140" start="1797592061" startstr="Fri Dec 18 11:07:41 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="udp" protocol="udp" numservices="100" services="7,9,17,19,49,53,67-69,80,88,111,120,123,135-139,158,161-162,177,427,443,445,497,500,514-515,518,520,593,623,626,631,996-999,1022-1023,1025-1030,1433-1434,1645-1646,1701,1718-1719,1812-1813,1900,2000,2048-2049,2222-2223,3283,3456,3703,4444,4500,5000,5060,5353,5632,9200,10000,17185,20031,30718,31337,32768-32769,32771,32815,33281,49152-49154,49156,49181-49182,49185-49186,49188,49190-49194,49200-49201,65024"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.97.0.140" addrtype="ipv4"/>
+<address addr="52:54:00:24:58:49" addrtype="mac" vendor="QEMU virtual NIC"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1797592061" endtime="1797592108"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.97.0.140" addrtype="ipv4"/>
+<address addr="52:54:00:24:58:49" addrtype="mac" vendor="QEMU virtual NIC"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="52">
+<extrareasons reason="port-unreach" count="52" proto="udp" ports="9,53,138-139,158,427,443,497,514-515,520,593,623,997-999,1022-1023,1025,1028,1701,1718-1719,1812-1813,2000,2223,3283,3703,4444,5000,5060,5632,9200,17185,30718,32771,32815,33281,49152-49153,49156,49182,49185-49186,49188,49190-49193,49200,65024"/>
+</extraports>
+<extraports state="open|filtered" count="48">
+<extrareasons reason="no-response" count="48" proto="udp" ports="7,17,19,49,67-69,80,88,111,120,123,135-137,161-162,177,445,500,518,626,631,996,1026-1027,1029-1030,1433-1434,1645-1646,1900,2048-2049,2222,3456,4500,5353,10000,20031,31337,32768-32769,49154,49181,49194,49201"/>
+</extraports>
+</ports>
+<times srtt="688" rttvar="88" to="100000"/>
+</host>
+<runstats><finished time="1797592108" timestr="Fri Dec 18 11:08:28 2026" summary="Nmap done at Fri Dec 18 11:08:28 2026; 1 IP address (1 host up) scanned in 47.79 seconds" elapsed="47.79" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
